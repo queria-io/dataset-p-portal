@@ -12,24 +12,28 @@
 
 `main.procurement_award` は 1 行が 1 件の落札実績です。2017 年度以降を収録しています。
 
-| 列 | 内容 |
-| --- | --- |
-| `procurement_item_no` | 調達案件番号（19 桁） |
-| `procurement_item_name` | 調達案件名称 |
-| `award_date` | 落札決定日 |
-| `fiscal_year` | 会計年度（落札決定日から 4 月始まりで算出） |
-| `award_price` | 落札価格（円） |
-| `ministry_code` / `ministry_name` | 府省コード（2 桁） / 府省名称 |
-| `bidding_method_code` / `bidding_method_name` | 入札方式コード（7 桁） / 入札方式名称（一般競争入札・指名競争入札・随意契約など） |
-| `trade_name` | 落札事業者の商号又は名称 |
-| `corporate_number` | 落札事業者の法人番号（13 桁）。個人事業主などは NULL |
+列名は[デジタル庁 GIF の実装データモデル「調達」（451-8）](https://github.com/digital-go-jp/GIF)の英語表記を snake_case にしたものです。`award_date`・`fiscal_year` は 451-8 に同じ意味の項目が無いため独自の名前です。
+
+| 列 | 451-8 の項目 | 内容 |
+| --- | --- | --- |
+| `cft_id` | 入札公告番号（`CFT_ID`） | 調達案件番号（19 桁） |
+| `project_name` | 件名（`Project_name`） | 調達案件名称 |
+| `award_date` | なし | 落札決定日 |
+| `fiscal_year` | なし | 会計年度（落札決定日から 4 月始まりで算出） |
+| `award_price` | 落札価格（`Award_price`） | 落札価格（円） |
+| `contract_folder_id` | 調達機関コード（`Contract_folder_ID`） | 府省コード（2 桁） |
+| `organization_name` | 組織名（`Organization_name`） | 府省名称 |
+| `tender_type_code` | 入札方法（`Tender_type`） | 入札方式コード（7 桁） |
+| `tender_type` | 入札方法（`Tender_type`） | 入札方式名称（一般競争入札・指名競争入札・随意契約など） |
+| `award_party` | 落札者（`Award_party`） | 落札事業者の商号又は名称 |
+| `legal_entity_number` | 落札者法人番号（`JCN`） | 落札事業者の法人番号（13 桁）。個人事業主などは NULL。列名は共通語彙 [queria-io/vocabulary](https://github.com/queria-io/vocabulary) の法人番号に合わせています |
 
 ## 使い方
 
 2024 年度の府省ごとの落札件数と落札額を出す:
 
 ```sql
-SELECT ministry_name, count(*) AS awards, sum(award_price) AS total_yen
+SELECT organization_name, count(*) AS awards, sum(award_price) AS total_yen
 FROM p_portal.main.procurement_award
 WHERE fiscal_year = 2024
 GROUP BY ALL
@@ -38,7 +42,7 @@ ORDER BY total_yen DESC;
 
 ## 注意
 
-- 複数の事業者が落札する方式（複数落札）があるため、`procurement_item_no` は一意ではありません。案件数を数えるときは重複を除いてください
+- 複数の事業者が落札する方式（複数落札）があるため、`cft_id` は一意ではありません。案件数を数えるときは重複を除いてください
 - オープンカウンタ（少額）の案件のうち、個人事業主の落札は含みません
 - 各年度のファイルは前月末時点で公表されている落札実績を収録しています。毎月取り込み直します
 
