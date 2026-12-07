@@ -3,8 +3,8 @@ title: 落札実績（政府電子調達 GEPS）
 description: |-
   中央省庁等の落札実績です。1 行が 1 件の落札で、落札決定日・落札価格・府省・入札方式・落札事業者（商号と法人番号）を持ちます。2017 年度以降です。
 
-  - 複数の事業者が落札する案件があるため、procurement_item_no は一意ではありません
-  - 個人事業主は corporate_number が NULL で、オープンカウンタ（少額）の個人事業主は含みません
+  - 複数の事業者が落札する案件があるため、cft_id は一意ではありません
+  - 個人事業主は legal_entity_number が NULL で、オープンカウンタ（少額）の個人事業主は含みません
 topics:
   - 調達ポータル
   - 政府調達
@@ -14,27 +14,35 @@ topics:
 sources:
   - OAB0201
 columns:
-  - name: procurement_item_no
-    title: 調達案件番号
-  - name: procurement_item_name
-    title: 調達案件名称
+  - name: cft_id
+    title: 入札公告番号
+    description: 調達ポータルの調達案件番号（19 桁）。GIF 451-8 の入札公告番号に当てる
+  - name: project_name
+    title: 件名
   - name: award_date
     title: 落札決定日
+    description: GIF 451-8 に同じ意味の項目が無いため、調達ポータルの列名のまま
   - name: fiscal_year
     title: 会計年度（落札決定日基準・4月始まり）
   - name: award_price
-    title: 落札価格（円）
-  - name: ministry_code
-    title: 府省コード
-  - name: ministry_name
-    title: 府省名称
-  - name: bidding_method_code
-    title: 入札方式コード
-  - name: bidding_method_name
-    title: 入札方式名称
-  - name: trade_name
-    title: 商号又は名称（落札事業者）
-  - name: corporate_number
+    title: 落札価格
+    description: 円
+  - name: contract_folder_id
+    title: 調達機関コード
+    description: 府省コード（2 桁）
+  - name: organization_name
+    title: 組織名
+    description: 府省名称
+  - name: tender_type_code
+    title: 入札方法コード
+    description: 入札方式コード（7 桁）
+  - name: tender_type
+    title: 入札方法
+    description: 入札方式名称（一般競争入札・指名競争入札・随意契約など）
+  - name: award_party
+    title: 落札者
+    description: 商号又は名称
+  - name: legal_entity_number
     title: 法人番号
     description: 落札事業者の法人番号（13 桁）。個人事業主などは NULL
     entity: corporate_number

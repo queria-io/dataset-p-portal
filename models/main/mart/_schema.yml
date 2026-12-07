@@ -4,14 +4,14 @@ models:
   - name: procurement_award
     access: public
     columns:
-      - name: procurement_item_no
-      - name: procurement_item_name
+      - name: cft_id
+      - name: project_name
       - name: award_date
       - name: fiscal_year
       - name: award_price
-      - name: ministry_code
-      - name: ministry_name
-      - name: bidding_method_code
-      - name: bidding_method_name
-      - name: trade_name
-      - name: corporate_number
+      - name: contract_folder_id
+      - name: organization_name
+      - name: tender_type_code
+      - name: tender_type
+      - name: award_party
+      - name: legal_entity_number
