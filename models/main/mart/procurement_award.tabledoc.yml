@@ -45,4 +45,4 @@ columns:
   - name: legal_entity_number
     title: 法人番号
     description: 落札事業者の法人番号（13 桁）。個人事業主などは NULL
-    entity: corporate_number
+    entity: legal_entity
