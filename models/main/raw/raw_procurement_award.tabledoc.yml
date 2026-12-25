@@ -3,18 +3,34 @@ description: 落札実績オープンデータ（全件データ・全年度結�
 hidden: true
 columns:
   - name: procurement_item_no
-    description: 調達案件番号
+    description:
+      ja: 調達案件番号
+      en: Procurement case number
   - name: procurement_item_name
-    description: 調達案件名称
+    description:
+      ja: 調達案件名称
+      en: Procurement case name
   - name: award_date
-    description: 落札決定日（YYYY-MM-DD）
+    description:
+      ja: 落札決定日（YYYY-MM-DD）
+      en: Date of the award decision (YYYY-MM-DD)
   - name: award_price
-    description: 落札価格
+    description:
+      ja: 落札価格
+      en: Award price
   - name: ministry_code
-    description: 府省コード
+    description:
+      ja: 府省コード
+      en: Ministry and agency code
   - name: bidding_method_code
-    description: 入札方式コード
+    description:
+      ja: 入札方式コード
+      en: Bidding method code
   - name: trade_name
-    description: 商号又は名称（落札事業者）
+    description:
+      ja: 商号又は名称（落札事業者）
+      en: Trade name or name (successful bidder)
   - name: corporate_number
-    description: 法人番号（欠落あり）
+    description:
+      ja: 法人番号（欠落あり）
+      en: Corporate number (some values missing)

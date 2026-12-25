@@ -15,34 +15,74 @@ sources:
   - OAB0201
 columns:
   - name: cft_id
-    title: 入札公告番号
-    description: 調達ポータルの調達案件番号（19 桁）。GIF 451-8 の入札公告番号に当てる
+    title:
+      ja: 入札公告番号
+      en: Bid announcement number
+    description:
+      ja: 調達ポータルの調達案件番号（19 桁）。GIF 451-8 の入札公告番号に当てる
+      en: Procurement case number of the 調達ポータル (Procurement Portal) (19 digits). Mapped to the bid notice number of GIF 451-8
   - name: project_name
-    title: 件名
+    title:
+      ja: 件名
+      en: Subject
   - name: award_date
-    title: 落札決定日
-    description: GIF 451-8 に同じ意味の項目が無いため、調達ポータルの列名のまま
+    title:
+      ja: 落札決定日
+      en: Award decision date
+    description:
+      ja: GIF 451-8 に同じ意味の項目が無いため、調達ポータルの列名のまま
+      en: Kept as the column name of the 調達ポータル (Procurement Portal) because GIF 451-8 has no item with the same meaning
   - name: fiscal_year
-    title: 会計年度（落札決定日基準・4月始まり）
+    title:
+      ja: 会計年度（落札決定日基準・4月始まり）
+      en: Fiscal year (based on award decision date, starting in April)
   - name: award_price
-    title: 落札価格
-    description: 円
+    title:
+      ja: 落札価格
+      en: Award price
+    description:
+      ja: 円
+      en: yen
   - name: contract_folder_id
-    title: 調達機関コード
-    description: 府省コード（2 桁）
+    title:
+      ja: 調達機関コード
+      en: Procuring agency code
+    description:
+      ja: 府省コード（2 桁）
+      en: Ministry and agency code (2 digits)
   - name: organization_name
-    title: 組織名
-    description: 府省名称
+    title:
+      ja: 組織名
+      en: Organization name
+    description:
+      ja: 府省名称
+      en: Ministry or agency name
   - name: tender_type_code
-    title: 入札方法コード
-    description: 入札方式コード（7 桁）
+    title:
+      ja: 入札方法コード
+      en: Bidding method code
+    description:
+      ja: 入札方式コード（7 桁）
+      en: Bidding method code (7 digits)
   - name: tender_type
-    title: 入札方法
-    description: 入札方式名称（一般競争入札・指名競争入札・随意契約など）
+    title:
+      ja: 入札方法
+      en: Bidding method
+    description:
+      ja: 入札方式名称（一般競争入札・指名競争入札・随意契約など）
+      en: Bidding method name (一般競争入札 (open competitive bidding), 指名競争入札 (selective competitive bidding), 随意契約 (negotiated contract), and so on)
   - name: award_party
-    title: 落札者
-    description: 商号又は名称
+    title:
+      ja: 落札者
+      en: Winning bidder
+    description:
+      ja: 商号又は名称
+      en: Trade name or name
   - name: legal_entity_number
-    title: 法人番号
-    description: 落札事業者の法人番号（13 桁）。個人事業主などは NULL
+    title:
+      ja: 法人番号
+      en: Corporate number
+    description:
+      ja: 落札事業者の法人番号（13 桁）。個人事業主などは NULL
+      en: Corporate number of the successful bidder (13 digits). NULL for sole proprietors and others
     entity: legal_entity
