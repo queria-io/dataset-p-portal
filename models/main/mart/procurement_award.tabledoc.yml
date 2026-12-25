@@ -1,5 +1,7 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 落札実績（政府電子調達 GEPS）
+title:
+  ja: 落札実績（政府電子調達 GEPS）
+  en: Contract awards (Government Electronic Procurement System, GEPS)
 description: |-
   中央省庁等の落札実績です。1 行が 1 件の落札で、落札決定日・落札価格・府省・入札方式・落札事業者（商号と法人番号）を持ちます。2017 年度以降です。
 

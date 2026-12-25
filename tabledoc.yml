@@ -1,6 +1,8 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: p_portal
-title: 調達ポータル 落札実績
+title:
+  ja: 調達ポータル 落札実績
+  en: Contract awards from the Procurement Portal
 description: |-
   政府電子調達システム（GEPS）に登録された中央省庁等の落札実績です。調達案件ごとの落札決定日・落札価格・入札方式・落札事業者を持ち、法人番号で houjin_bangou・gbizinfo と結合できます。
 
@@ -39,4 +41,6 @@ spatial_coverage:
 update_frequency: monthly
 schemas:
   - name: main
-    title: メイン
+    title:
+      ja: メイン
+      en: Main
