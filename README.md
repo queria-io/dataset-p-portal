@@ -51,3 +51,7 @@ ORDER BY total_yen DESC;
 ```bash
 bash scripts/build.sh
 ```
+
+## ライセンス
+
+このリポジトリのコードのライセンスは [MIT](LICENSE.md) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
