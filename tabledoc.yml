@@ -9,11 +9,18 @@ description: |-
   出典：調達ポータル（https://www.p-portal.go.jp/）の落札実績オープンデータを加工して作成。
 image: cover.png
 topics:
-  - 調達ポータル
-  - 政府調達
-  - 落札実績
-  - 入札
-  - 法人番号
+  ja:
+    - 調達ポータル
+    - 政府調達
+    - 落札実績
+    - 入札
+    - 法人番号
+  en:
+    - Procurement Portal
+    - government procurement
+    - contract awards
+    - bidding
+    - corporate number
 synonyms:
   - 政府調達
   - 入札
